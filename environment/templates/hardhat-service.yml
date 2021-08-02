@@ -3,9 +3,9 @@ objectmeta:
 spec:
   ports:
   - name: access
-    port: {{ .Values.hardhat.rpcPort }}
+    port: {{ .Values.evm.rpcPort }}
     targetport:
-      intval: {{ .Values.hardhat.rpcPort }}
+      intval: {{ .Values.evm.rpcPort }}
   selector:
     app: hardhat-network
   type: ClusterIP
