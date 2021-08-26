@@ -44,11 +44,19 @@ private_keys: &private_keys
     - 59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d
     - 5de4111afa1a4b94908f83103eb1f1706367c2e68ca870fc3fb9a804cdab365a
 
+secret_private_keys_default: &secret_private_keys_default
+  secret_private_keys: false
+
+namespace_for_secret_default: &namespace_for_secret_default
+  namespace_for_secret: default
+
 networks:
   ethereum_geth:
     name: "Ethereum Geth dev"
     chain_id: 1337
     type: evm
+    <<: *secret_private_keys_default
+    <<: *namespace_for_secret_default
     <<: *private_keys
     transaction_limit: 9500000
     transaction_timeout: 10s
