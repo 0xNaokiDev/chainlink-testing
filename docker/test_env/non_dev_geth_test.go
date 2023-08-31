@@ -10,7 +10,6 @@ import (
 )
 
 func TestNonDevGeth(t *testing.T) {
-	//_ = os.Setenv("TESTCONTAINERS_RYUK_DISABLED", "true")
 	network, err := docker.CreateNetwork()
 	require.NoError(t, err)
 	g := NewPrivateGethChain(&blockchain.SimulatedEVMNetwork, []string{network.Name})
