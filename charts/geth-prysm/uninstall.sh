@@ -1,6 +1,4 @@
 #!/bin/bash
-
-# Ask for release name to uninstall
 read -p "Enter the Helm release name to uninstall (press Enter to uninstall the first one found, if none is given): " release_name
 
 if [ -z "$release_name" ]; then
@@ -9,9 +7,18 @@ if [ -z "$release_name" ]; then
     echo "Aborted uninstallation."
     exit 0
   fi
-  # Run helm list and grab the name of the first deployment
   release_name=$(helm list -o json | jq -r '.[0].name')
 fi
 
-# Uninstall the specified release
 helm uninstall "$release_name"
+
+echo "Deleting all PVCs"
+
+pvcs=$(kubectl get pvc --no-headers -o custom-columns=":metadata.name")
+
+for pvc in $pvcs; do
+    echo "Deleting PVC: $pvc"
+    kubectl delete pvc $pvc
+done
+
+echo "All PVCs have been deleted."
