@@ -112,7 +112,6 @@ func (g *Erigon) buildPosInitScript() (string, error) {
 	}
 
 	initTemplate := `#!/bin/bash
-	echo "BAM!"
 	echo "Copied genesis file to {{.ExecutionDir}}"
 	mkdir -p {{.ExecutionDir}}
 	cp {{.GeneratedDataDir}}/genesis.json {{.ExecutionDir}}/genesis.json
